@@ -1031,8 +1031,9 @@ window.closeAdmissionModal = function () {
   }
 };
 
-// Official Academy WhatsApp Contact (+91 86819 94164)
+// Official Academy WhatsApp Contacts (+91 86819 94164 & +91 83006 37679)
 const MG_ACADEMY_WHATSAPP = '918681994164';
+const MG_ACADEMY_WHATSAPP_ALT = '918300637679';
 
 function formatWhatsAppName(str) {
   if (!str) return '';
@@ -1079,8 +1080,13 @@ window.handleAdmissionSubmit = function (event) {
     '_Sent via MG Academy Official Website_'
   ];
 
+  const selectedRecipient = document.querySelector('input[name="wa-recipient"]:checked')?.value;
+  const targetWhatsapp = (selectedRecipient === MG_ACADEMY_WHATSAPP_ALT || selectedRecipient === MG_ACADEMY_WHATSAPP)
+    ? selectedRecipient
+    : MG_ACADEMY_WHATSAPP;
+
   const waText = waLines.join('\n');
-  const waUrl = `https://wa.me/${MG_ACADEMY_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+  const waUrl = `https://wa.me/${targetWhatsapp}?text=${encodeURIComponent(waText)}`;
 
   launchConfetti();
   window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -1124,8 +1130,13 @@ window.handleContactSubmit = function (event) {
     '_Sent via MG Academy Official Website_'
   ];
 
+  const selectedRecipient = document.querySelector('input[name="wa-recipient"]:checked')?.value;
+  const targetWhatsapp = (selectedRecipient === MG_ACADEMY_WHATSAPP_ALT || selectedRecipient === MG_ACADEMY_WHATSAPP)
+    ? selectedRecipient
+    : MG_ACADEMY_WHATSAPP;
+
   const waText = waLines.join('\n');
-  const waUrl = `https://wa.me/${MG_ACADEMY_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+  const waUrl = `https://wa.me/${targetWhatsapp}?text=${encodeURIComponent(waText)}`;
 
   launchConfetti();
 
