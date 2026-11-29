@@ -9463,13 +9463,15 @@ body.preloader-active {
   gap: 10px;
 }
 
-.wa-recipient-option {
+.form-group label.wa-recipient-option {
   position: relative;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   padding: 10px 12px;
+  margin-bottom: 0;
   border-radius: 12px;
   border: 1.5px solid rgba(0, 119, 182, 0.22);
   background: rgba(240, 249, 255, 0.85);
@@ -9481,35 +9483,46 @@ body.preloader-active {
   user-select: none;
 }
 
-.wa-recipient-option input[type="radio"] {
+.form-group .wa-recipient-option input[type="radio"] {
   accent-color: #128C7E;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  padding: 0;
   margin: 0;
+  border: none;
+  box-shadow: none;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
-.wa-recipient-option span {
+.form-group .wa-recipient-option span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
-.wa-recipient-option span i {
+.form-group .wa-recipient-option span i {
   color: #128C7E;
   font-size: 1rem;
 }
 
-.wa-recipient-option:has(input:checked) {
+.form-group label.wa-recipient-option:has(input:checked) {
   border-color: #25D366;
   background: rgba(37, 211, 102, 0.12);
   box-shadow: 0 4px 12px rgba(37, 211, 102, 0.16);
   color: #0F5132;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 440px) {
   .wa-recipient-options {
     grid-template-columns: 1fr;
+  }
+
+  .form-group label.wa-recipient-option {
+    justify-content: flex-start;
+    padding: 10px 14px;
   }
 }
 
